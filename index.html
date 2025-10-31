@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You My Love</title>
+  <style>
+    /* Basic resets */
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b9c, #ff3a59);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: transparent;
+      animation: floatUp 8s infinite ease-in;
+      background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="%23fff" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-1-.733-4.434-4.58C4.05 14.06 2 11.4 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 2.9-2.05 5.56-5.566 7.921C13.733 20.267 12 21 12 21z"/></svg>');
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity:0.8; }
+      50% { opacity:0.4; }
+      100% { transform: translateY(-300px) scale(1.4); opacity:0; }
+    }
+    /* Content styling */
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.3em;
+      margin-24px 0;
+    }
+    .signature {
+      text-align:center;
+      margin-top:40px;
+      font-size: 1.5em;
+      font-style: italic;
+    }
+    /* Music controls hidden for cleaner look but with fallback */
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hearts background -->
+  <script>
+    // Generate a number of hearts at random positions
+    const heartCount = 30;
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random()*100 + '%';
+      heart.style.bottom = Math.random()*-20 + '%';
+      heart.style.animationDelay = (Math.random()*8) + 's';
+      heart.style.animationDuration = (6 + Math.random()*4) + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="container">
+    <h1>Happy Birthday, My Love 💖</h1>
+    <p>I still remember that very first glance,<br>
+       The shy hello, the silent romance.<br>
+       Day turned to night in endless chats,<br>
+       From silly jokes to secrets and heartfelt facts.</p>
+
+    <p>I’d wander near your building, just to see your face,<br>
+       Hoping for one glimpse, my heart would race.<br>
+       You’d stand by your window, unaware of my gaze,<br>
+       And the world would fade in your silent grace.</p>
+
+    <p>Then one day, I followed fate’s gentle cue,<br>
+       Took the same bus, just to be near you.<br>
+       A scene straight out of some Bollywood dream,<br>
+       Where time paused softly, love took the theme.</p>
+
+    <p>A bicycle ride through the park that day,<br>
+       Your laughter led, and my heart lost its way.<br>
+       Each turn of the wheel, each whisper of air,<br>
+       Made me fall for you, deeper, unaware.</p>
+
+    <p>From Garba nights under glittering skies,<br>
+       You taught me the steps, I learned your eyes.<br>
+       Now two years later, I still dance in that glow,<br>
+       The rhythm of your love is all I know.</p>
+
+    <p>Cafés, small lanes, every silly plan,<br>
+       With you, I’m not just a boy — I’m a better man.<br>
+       You’re extraordinarily beautiful, beyond compare,<br>
+       My heart’s forever home — is you, my dear.</p>
+
+    <p>So on your birthday, I just want to say,<br>
+       You’re my every sunrise, my sweetest day.<br>
+       From that first chat to every shared view,<br>
+       Every beat of my heart — belongs to you.</p>
+
+    <div class="signature">— Forever yours, Rahul</div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://www.youtube.com/embed/Y2E71oe0aSM?si=Vcl10CodsHb3CBeV" type="audio/mp4">
+    <!-- Fallback text -->
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Try to play the music after user interaction (for mobile compatibility)
+    document.body.addEventListener('click', () => {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) music.play();
+    });
+  </script>
+</body>
+</html>
